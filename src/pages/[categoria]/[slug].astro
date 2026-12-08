@@ -1,17 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const articulos = await getCollection('articulos');
   return articulos.map((entry) => ({
-    params: { categoria: entry.data.categoria, slug: entry.slug },
+    params: { categoria: entry.data.categoria, slug: entry.id },
     props: { entry },
   }));
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const faqSchema = entry.data.faqs
   ? {

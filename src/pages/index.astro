@@ -61,7 +61,7 @@ const bloquesCategorias = [
       <div class="grid md:grid-cols-2 gap-4">
         {articulos.map((art) => (
           <a
-            href={`/${art.data.categoria}/${art.slug}/`}
+            href={`/${art.data.categoria}/${art.id}/`}
             class="bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-500"
           >
             <span class="text-xs uppercase font-semibold text-amber-600">{art.data.categoria}</span>
