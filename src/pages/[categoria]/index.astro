@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const categoriasInfo: Record<string, { nombre: string; intro: string }> = {
+    fundamentos: { nombre: 'Fundamentos del autoconsumo solar', intro: 'Todo lo necesario para entender cómo funciona una instalación fotovoltaica doméstica en España, diferencias entre sistemas conectados o aislados y cálculo inicial de potencia.' },
+    precios: { nombre: 'Precios y rentabilidad', intro: 'Costes reales por kWp instalado, comparativas entre 3 kW, 5 kW y 10 kW, plazos de amortización y opciones de financiación.' },
+    ayudas: { nombre: 'Ayudas, subvenciones y fiscalidad', intro: 'Deducciones en el IRPF, bonificaciones municipales de IBI e ICIO, tipo de IVA aplicable y tributación de excedentes.' },
+    baterias: { nombre: 'Baterías y almacenamiento', intro: 'Análisis técnico y económico de baterías de litio, capacidad recomendada, sistemas con respaldo ante apagones y batería virtual.' },
+    equipos: { nombre: 'Equipos y comparativas', intro: 'Comparativas de paneles monocristalinos, inversores híbridos, microinversores y marcas líderes del mercado.' },
+    tramites: { nombre: 'Trámites y compensación de excedentes', intro: 'Guía paso a paso para legalizar tu instalación, obtener el boletín CIE y elegir comercializadora para compensar excedentes.' },
+    vivienda: { nombre: 'Vivienda y comunidades autónomas', intro: 'Soluciones específicas para chalets, pisos y comunidades de vecinos, además de rentabilidad y ayudas por comunidad autónoma.' },
+    mantenimiento: { nombre: 'Mantenimiento y resolución de problemas', intro: 'Limpieza segura de paneles, garantías de producto y producción, seguros del hogar y diagnóstico de fallos del inversor.' },
+  };
+
+  const todosArticulos = await getCollection('articulos');
+
+  return Object.entries(categoriasInfo).map(([slug, info]) => ({
+    params: { categoria: slug },
+    props: {
+      nombre: info.nombre,
+      intro: info.intro,
+      articulos: todosArticulos.filter((a) => a.data.categoria === slug),
+    },
+  }));
+}
+
+const { categoria } = Astro.params;
+const { nombre, intro, articulos } = Astro.props;
+---
+
+<BaseLayout title={nombre} description={intro}>
+  <nav class="text-sm text-slate-500 mb-4">
+    <a href="/" class="hover:underline">Inicio</a> / <span class="text-slate-800 capitalize">{categoria}</span>
+  </nav>
+
+  <h1 class="text-3xl font-extrabold text-slate-900 mb-4">{nombre}</h1>
+  <p class="text-slate-600 text-lg max-w-3xl mb-8">{intro}</p>
+
+  <div class="space-y-4">
+    {articulos.length === 0 ? (
+      <p class="text-slate-500 bg-white p-6 rounded-xl border border-slate-200">
+        Próximamente publicaremos las guías de esta sección.
+      </p>
+    ) : (
+      articulos.map((art) => (
+        <article class="bg-white p-6 rounded-xl border border-slate-200">
+          {art.data.rol === 'pilar' && (
+            <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded mb-2">
+              Guía Principal
+            </span>
+          )}
+          <h2 class="text-xl font-bold text-slate-900">
+            <a href={`/${categoria}/${art.slug}/`} class="hover:text-amber-600">
+              {art.data.title}
+            </a>
+          </h2>
+          <p class="text-slate-600 mt-2">{art.data.description}</p>
+        </article>
+      ))
+    )}
+  </div>
+</BaseLayout>

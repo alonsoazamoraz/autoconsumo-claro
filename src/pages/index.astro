@@ -1,16 +1,75 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articulos = await getCollection('articulos');
+
+const bloquesCategorias = [
+  { slug: 'fundamentos', titulo: '1. Fundamentos', desc: 'Cómo funciona una instalación, glosario y cálculo básico de paneles.' },
+  { slug: 'precios', titulo: '2. Precios y rentabilidad', desc: 'Coste real por kWp, amortización, ahorro y financiación.' },
+  { slug: 'ayudas', titulo: '3. Ayudas y fiscalidad', desc: 'Subvenciones autonómicas, deducción IRPF, IBI e ICIO.' },
+  { slug: 'baterias', titulo: '4. Baterías y respaldo', desc: 'Litio, capacidad necesaria, apagones y batería virtual.' },
+  { slug: 'equipos', titulo: '5. Equipos y comparativas', desc: 'Paneles, inversores híbridos, microinversores y marcas.' },
+  { slug: 'tramites', titulo: '6. Trámites y excedentes', desc: 'Legalización, boletín CIE y compensación en factura.' },
+  { slug: 'vivienda', titulo: '7. Vivienda y zona', desc: 'Chalets, comunidades de vecinos y guías por comunidad autónoma.' },
+  { slug: 'mantenimiento', titulo: '8. Mantenimiento', desc: 'Limpieza, garantías, seguros y códigos de error.' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Guía de Autoconsumo Solar Doméstico en España"
+  description="Precios reales, subvenciones, baterías y trámites para instalar placas solares en tu vivienda en España sin letra pequeña."
+>
+  <section class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm mb-10">
+    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">
+      Placas solares en casa: precios, ayudas y trámites sin letra pequeña
+    </h1>
+    <p class="text-lg text-slate-600 max-w-3xl mb-6">
+      Guías técnicas y económicas verificadas con fuentes oficiales (IDAE, BOE, Agencia Tributaria) para calcular si te compensa instalar fotovoltaica en España.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="/precios/" class="bg-amber-600 text-white font-semibold px-5 py-3 rounded-lg hover:bg-amber-700">
+        Ver precios reales
+      </a>
+      <a href="/ayudas/" class="bg-slate-100 text-slate-800 font-semibold px-5 py-3 rounded-lg hover:bg-slate-200">
+        Consultar ayudas y IRPF
+      </a>
+      <a href="/baterias/" class="bg-slate-100 text-slate-800 font-semibold px-5 py-3 rounded-lg hover:bg-slate-200">
+        ¿Compensa batería?
+      </a>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold mb-6">Explora por categoría</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {bloquesCategorias.map((cat) => (
+        <a
+          href={`/${cat.slug}/`}
+          class="bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-500 transition-all shadow-sm"
+        >
+          <h3 class="font-bold text-slate-900 mb-2">{cat.titulo}</h3>
+          <p class="text-sm text-slate-600">{cat.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {articulos.length > 0 && (
+    <section>
+      <h2 class="text-2xl font-bold mb-6">Guías publicadas</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        {articulos.map((art) => (
+          <a
+            href={`/${art.data.categoria}/${art.slug}/`}
+            class="bg-white p-5 rounded-xl border border-slate-200 hover:border-amber-500"
+          >
+            <span class="text-xs uppercase font-semibold text-amber-600">{art.data.categoria}</span>
+            <h3 class="font-bold text-lg text-slate-900 mt-1">{art.data.title}</h3>
+            <p class="text-sm text-slate-600 mt-2">{art.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>
