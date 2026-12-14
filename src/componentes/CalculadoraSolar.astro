@@ -1,0 +1,224 @@
+---
+// Componente interactivo de cálculo fotovoltaico para España (0 dependencias)
+---
+
+<section
+  id="calculadora-solar"
+  class="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm my-8"
+>
+  <div class="mb-6">
+    <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold uppercase px-2.5 py-1 rounded mb-2">
+      Herramienta gratuita
+    </span>
+    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
+      Calculadora de placas solares y amortización
+    </h2>
+    <p class="text-slate-600 text-sm md:text-base mt-1">
+      Estima cuántas placas necesitas, el precio llave en mano en España y en cuántos años recuperas la inversión según tu factura mensual.
+    </p>
+  </div>
+
+  <div class="grid lg:grid-cols-12 gap-8 items-start">
+    <!-- Formulario de entrada -->
+    <div class="lg:col-span-6 space-y-5 bg-slate-50 p-5 rounded-xl border border-slate-200">
+      <div>
+        <div class="flex justify-between items-center mb-1">
+          <label for="factura-mensual" class="text-sm font-semibold text-slate-800">
+            Factura media mensual de luz
+          </label>
+          <span id="factura-valor" class="text-base font-bold text-amber-600">110 €/mes</span>
+        </div>
+        <input
+          type="range"
+          id="factura-mensual"
+          min="40"
+          max="350"
+          step="5"
+          value="110"
+          class="w-full accent-amber-600 cursor-pointer"
+        />
+        <div class="flex justify-between text-xs text-slate-400 mt-1">
+          <span>40 €</span>
+          <span>180 €</span>
+          <span>350 €</span>
+        </div>
+      </div>
+
+      <div>
+        <label for="zona-solar" class="block text-sm font-semibold text-slate-800 mb-1">
+          Zona geográfica (Horas de Sol Pico)
+        </label>
+        <select
+          id="zona-solar"
+          class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-amber-500"
+        >
+          <option value="1850">Sur y Levante (Andalucía, Murcia, C. Valenciana, Extremadura, Canarias)</option>
+          <option value="1650" selected>Centro e Interior (Madrid, Castilla-La Mancha, Castilla y León, Aragón, Cataluña, Baleares)</option>
+          <option value="1350">Norte y Cornisa Cantábrica (Galicia, Asturias, Cantabria, País Vasco, Navarra)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="tipo-vivienda" class="block text-sm font-semibold text-slate-800 mb-1">
+          Hábito de consumo eléctrico
+        </label>
+        <select
+          id="tipo-vivienda"
+          class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-amber-500"
+        >
+          <option value="0.45">Equilibrado (uso repartido entre día y noche)</option>
+          <option value="0.60">Diurno alto (teletrabajo, climatización o aerotermia de día)</option>
+          <option value="0.32">Nocturno (casi todo el consumo a partir de las 19:00 h)</option>
+        </select>
+      </div>
+
+      <div class="pt-1">
+        <label class="flex items-center gap-3 cursor-pointer">
+          <input
+            type="checkbox"
+            id="incluir-bateria"
+            class="w-4 h-4 accent-amber-600 rounded"
+          />
+          <span class="text-sm font-medium text-slate-800">
+            Incluir batería de litio (5 kWh) para almacenar excedentes nocturnos
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Resultados en tiempo real -->
+    <div class="lg:col-span-6 bg-slate-900 text-white p-6 rounded-xl space-y-5">
+      <div class="border-b border-slate-700 pb-4">
+        <p class="text-xs uppercase tracking-wider text-slate-400">Instalación recomendada</p>
+        <div class="flex items-baseline gap-3 mt-1">
+          <span id="res-paneles" class="text-3xl md:text-4xl font-extrabold text-amber-400">9 paneles</span>
+          <span id="res-potencia" class="text-sm text-slate-300">(4,05 kWp totales · ~18 m² de tejado)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-slate-800/80 p-3.5 rounded-lg">
+          <p class="text-xs text-slate-400">Precio estimado llave en mano</p>
+          <p id="res-precio" class="text-lg md:text-xl font-bold text-white mt-0.5">5.100 € – 6.100 €</p>
+        </div>
+        <div class="bg-slate-800/80 p-3.5 rounded-lg">
+          <p class="text-xs text-slate-400">Ahorro anual estimado</p>
+          <p id="res-ahorro" class="text-lg md:text-xl font-bold text-emerald-400 mt-0.5">840 €/año</p>
+        </div>
+        <div class="bg-slate-800/80 p-3.5 rounded-lg">
+          <p class="text-xs text-slate-400">Plazo de amortización</p>
+          <p id="res-amortizacion" class="text-lg md:text-xl font-bold text-amber-300 mt-0.5">6,6 años</p>
+        </div>
+        <div class="bg-slate-800/80 p-3.5 rounded-lg">
+          <p class="text-xs text-slate-400">Ahorro acumulado (25 años)</p>
+          <p id="res-ahorro-total" class="text-lg md:text-xl font-bold text-white mt-0.5">15.400 €</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-400 leading-relaxed">
+        * Cálculo orientativo con paneles de 450 W, precio medio de energía de 0,18 €/kWh, compensación de excedentes a 0,07 €/kWh e IVA incluido. No incluye posibles bonificaciones de IBI o deducciones de IRPF, que reducen aún más el plazo de retorno.
+      </p>
+
+      <div class="pt-1 flex flex-wrap gap-3">
+        <a
+          href="/precios/precio-instalacion-placas-solares-casa/"
+          class="text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white px-4 py-2.5 rounded-lg transition-colors"
+        >
+          Ver desglose detallado de precios →
+        </a>
+        <a
+          href="/ayudas/"
+          class="text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2.5 rounded-lg transition-colors"
+        >
+          Consultar deducciones IRPF e IBI
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function inicializarCalculadora() {
+    const inputFactura = document.getElementById('factura-mensual') as HTMLInputElement | null;
+    const labelFactura = document.getElementById('factura-valor');
+    const selectZona = document.getElementById('zona-solar') as HTMLSelectElement | null;
+    const selectHabito = document.getElementById('tipo-vivienda') as HTMLSelectElement | null;
+    const checkBateria = document.getElementById('incluir-bateria') as HTMLInputElement | null;
+
+    const resPaneles = document.getElementById('res-paneles');
+    const resPotencia = document.getElementById('res-potencia');
+    const resPrecio = document.getElementById('res-precio');
+    const resAhorro = document.getElementById('res-ahorro');
+    const resAmortizacion = document.getElementById('res-amortizacion');
+    const resAhorroTotal = document.getElementById('res-ahorro-total');
+
+    if (!inputFactura || !selectZona || !selectHabito || !checkBateria) return;
+
+    function recalcular() {
+      const facturaMes = Number(inputFactura!.value);
+      const hsp = Number(selectZona!.value); // kWh producidos por kWp al año
+      const ratioAutoconsumoBase = Number(selectHabito!.value);
+      const conBateria = checkBateria!.checked;
+
+      if (labelFactura) labelFactura.textContent = `${facturaMes} €/mes`;
+
+      // Estimación de consumo anual (descontando ~22 € de término fijo e impuestos)
+      const gastoVariableMes = Math.max(18, facturaMes - 22);
+      const consumoAnualKwh = (gastoVariableMes * 12) / 0.18;
+
+      // Dimensionamiento para cubrir ~85% del consumo anual sin sobredimensionar
+      const kwpNecesarios = Math.max(1.8, (consumoAnualKwh * 0.85) / hsp);
+      const numPaneles = Math.max(4, Math.round(kwpNecesarios / 0.45));
+      const potenciaRealKwp = numPaneles * 0.45;
+      const metrosCuadrados = Math.round(numPaneles * 2);
+
+      // Precio base por kWp con economía de escala
+      let costePorKwp = 1380;
+      if (potenciaRealKwp >= 8) costePorKwp = 1050;
+      else if (potenciaRealKwp >= 5) costePorKwp = 1180;
+      else if (potenciaRealKwp >= 3.5) costePorKwp = 1280;
+
+      let precioMedio = potenciaRealKwp * costePorKwp;
+      if (conBateria) precioMedio += 3400; // Batería litio 5 kWh instalada
+
+      const precioMin = Math.round((precioMedio * 0.91) / 100) * 100;
+      const precioMax = Math.round((precioMedio * 1.09) / 100) * 100;
+
+      // Producción y ahorro anual
+      const produccionAnual = potenciaRealKwp * hsp;
+      const ratioAutoconsumo = conBateria
+        ? Math.min(0.82, ratioAutoconsumoBase + 0.28)
+        : ratioAutoconsumoBase;
+
+      const kwhAutoconsumidos = Math.min(consumoAnualKwh, produccionAnual * ratioAutoconsumo);
+      const kwhExcedentes = Math.max(0, produccionAnual - kwhAutoconsumidos);
+
+      // Ahorro directo (0,18 €/kWh) + compensación excedentes (0,07 €/kWh, topado al término de energía)
+      const ahorroDirecto = kwhAutoconsumidos * 0.18;
+      const ahorroExcedentes = Math.min(gastoVariableMes * 12 - ahorroDirecto, kwhExcedentes * 0.07);
+      const ahorroAnual = Math.max(250, Math.round(ahorroDirecto + Math.max(0, ahorroExcedentes)));
+
+      const anosAmortizacion = (precioMedio / ahorroAnual).toFixed(1).replace('.', ',');
+      const ahorroNeto25Anos = Math.round(ahorroAnual * 25 - precioMedio);
+
+      if (resPaneles) resPaneles.textContent = `${numPaneles} paneles`;
+      if (resPotencia)
+        resPotencia.textContent = `(${potenciaRealKwp.toFixed(2).replace('.', ',')} kWp · ~${metrosCuadrados} m² de tejado)`;
+      if (resPrecio)
+        resPrecio.textContent = `${precioMin.toLocaleString('es-ES')} € – ${precioMax.toLocaleString('es-ES')} €`;
+      if (resAhorro) resAhorro.textContent = `${ahorroAnual.toLocaleString('es-ES')} €/año`;
+      if (resAmortizacion) resAmortizacion.textContent = `${anosAmortizacion} años`;
+      if (resAhorroTotal)
+        resAhorroTotal.textContent = `${Math.max(0, ahorroNeto25Anos).toLocaleString('es-ES')} €`;
+    }
+
+    inputFactura.addEventListener('input', recalcular);
+    selectZona.addEventListener('change', recalcular);
+    selectHabito.addEventListener('change', recalcular);
+    checkBateria.addEventListener('change', recalcular);
+
+    recalcular();
+  }
+
+  inicializarCalculadora();
+</script>

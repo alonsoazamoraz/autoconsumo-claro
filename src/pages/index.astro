@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import CalculadoraSolarAstroComponent, { CalculadoraSolar } from '../componentes/CalculadoraSolar.astro';
 
 const articulos = await getCollection('articulos');
 
@@ -39,6 +40,8 @@ const bloquesCategorias = [
       </a>
     </div>
   </section>
+
+  <CalculadoraSolar />
 
   <section class="mb-12">
     <h2 class="text-2xl font-bold mb-6">Explora por categoría</h2>

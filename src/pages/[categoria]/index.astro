@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import CalculadoraSolarAstroComponent, { CalculadoraSolar } from '../../componentes/CalculadoraSolar.astro';
 
 export async function getStaticPaths() {
   const categoriasInfo: Record<string, { nombre: string; intro: string }> = {
@@ -37,6 +38,7 @@ const { nombre, intro, articulos } = Astro.props;
 
   <h1 class="text-3xl font-extrabold text-slate-900 mb-4">{nombre}</h1>
   <p class="text-slate-600 text-lg max-w-3xl mb-8">{intro}</p>
+  {categoria === 'precios' && <CalculadoraSolar />}
 
   <div class="space-y-4">
     {articulos.length === 0 ? (
